@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>Banco de Credito del Perú</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<!--FILA 1 FRANJA AZUL CON ROJO-->
+<div class="promo-bar" id="promoBar">
+  <a href="tarjetabcp.html" class="promo-text">
+    <span class="promo-emoji">🔥</span>
+    ¡Compra con Cuotas Sin Intereses! Pide tu Tarjeta de Crédito BCP
+    <span class="promo-emoji">👈</span>
+    <span class="promo-link">→</span>
+  </a>
+  <button class="promo-close" id="promoClose" aria-label="Cerrar banner">✕</button>
+</div>
+
+<!--FILA 2 FRANJA CELESTE-->
+<div class="sub-bar">
+  <nav class="sub-nav">
+    <a href="index.html" class="sub-link active">Personas</a>
+    <a href="pymes.html" class="sub-link">PyMES</a>
+    <a href="empresas.html" class="sub-link">Empresas</a>
+  </nav>
+  <div class="lang-switch">
+    <a href="#" class="lang-link active">Español</a>
+    <span class="lang-divider">/</span>
+    <a href="quechua-personas.html" class="lang-link">Quechua</a>
+  </div>
+</div>
+
+<!--FILA 3 NAVEGACION PRINCIPAL-->
+<div class="main-nav">
+  <a href="index.html" class="logo"><span class="logo-arrow">&gt;</span>BCP<span class="logo-arrow">&gt;</span></a>
+
+  <nav class="nav-links">
+
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Productos</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13c0-3.3 3.1-6 7-6 1 0 1.9.17 2.7.47L15 6l2 1-.3 2.1c1.4 1 2.3 2.4 2.3 3.9 0 1-.4 1.9-1 2.7V18h-3v-1.3c-.6.1-1.3.2-2 .2s-1.4-.1-2-.2V18H8v-2.1C5.6 15 4 14.1 4 13Z"/><circle cx="14" cy="11" r=".6" fill="currentColor"/><path d="M4 13H2.5"/></svg></span>
+          <span class="dd-text">Cuentas</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span>
+          <span class="dd-text">Tarjetas</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="3"/><circle cx="12" cy="12.5" r="2.3"/></svg></span>
+          <span class="dd-text">Préstamos</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="dd-text">Seguros</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M4 20h16"/></svg></span>
+          <span class="dd-text">Inversiones</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h13"/><path d="M14 4l3 3-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3 3 3"/></svg></span>
+          <span class="dd-text">Tipo de cambio</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7h5.6c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span>
+          <span class="dd-text">Servicios</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Soluciones Digitales</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+          <span class="dd-text">Banca Móvil</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="banca-internet.html" class="dd-item highlighted">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+          <span class="dd-text">Banca por Internet</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="9" stroke="none" fill="currentColor" font-family="Arial">S/</text></svg></span>
+          <span class="dd-text">Yape</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><text x="12" y="16" text-anchor="middle" font-size="7" stroke="none" fill="currentColor" font-family="Arial">iO</text></svg></span>
+          <span class="dd-text">Tarjeta de Crédito iO</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h13"/><path d="M14 4l3 3-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3 3 3"/></svg></span>
+          <span class="dd-text">Pago Automático</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7h5.6c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span>
+          <span class="dd-text">Otras soluciones</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Beneficios</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg></span>
+          <span class="dd-text">Programa de Lealtad Qore</span>
+          <span class="dd-badge">Nuevo</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13c0-3.3 3.1-6 7-6s7 2.7 7 6-3.1 6-7 6a8 8 0 0 1-2.7-.47L5 19l1-3.4C4.5 14.7 4 13.9 4 13Z"/><path d="M11 10v6"/></svg></span>
+          <span class="dd-text">Mundo Cuenta Sueldo QORE</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span>
+          <span class="dd-text">Mundo Tarjetas de Crédito</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="dd-text">Cuotas Sin Intereses</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19l3-9 4 6 2-4 5 7"/><circle cx="18" cy="6" r="2.5"/></svg></span>
+          <span class="dd-text">Mi Espacio BCP</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Ayuda y Educación</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1.3 1-1.3 1.8v.3"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span>
+          <span class="dd-text">Centro de Ayuda</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5c2-1 5-1 7 0v13c-2-1-5-1-7 0v-13Z"/><path d="M20 5.5c-2-1-5-1-7 0v13c2-1 5-1 7 0v-13Z"/></svg></span>
+          <span class="dd-text">Cursos Virtuales ABC</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="3"/><circle cx="12" cy="12.5" r="2.3"/></svg></span>
+          <span class="dd-text">Facilidades de Pago</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path d="M12 9v4"/><circle cx="12" cy="15.5" r=".6" fill="currentColor"/></svg></span>
+          <span class="dd-text">Alerta fraude</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+          <span class="dd-text">Ubícanos</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="17" cy="15" r="2.3"/><path d="M17 14v1.2l.8.6"/></svg></span>
+          <span class="dd-text">Procesos pendientes</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+  </nav>
+
+  <div class="nav-actions">
+    <a href="buscar.html" target="_blank" rel="noopener" class="btn-buscar">
+      <span class="search-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#2f5be0" stroke-width="2">
+        <circle cx="11" cy="11" r="6.5"/>
+        <path d="M20 20l-4.5-4.5"/>
+      </svg></span>
+      Buscar
+    </a>
+    <a href="abrir-cuenta.html" class="btn-abrir-cuenta">
+      <span class="icon-lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span>
+      Abrir cuenta
+    </a>
+    <a href="banca-internet.html" class="btn-banca">
+      <span class="icon-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+      Banca por Internet
+    </a>
+  </div>
+</div>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!--FILA 4 VITRINA / CARRUSEL-->
+<div class="showcase">
+  <div class="showcase-track">
+
+    <div class="slide active" data-slide="0">
+      <div class="slide-inner">
+        <div class="slide-text">
+          <h1>¡Tus ahorros te premian todos los días!</h1>
+          <p>Sorteos de s/5mil, s/10 mil y hasta s/20 mil</p>
+          <a href="sorteo.html" class="slide-btn">Regístrate aquí</a>
+        </div>
+        <div class="slide-image centered">
+          <img src="imagen/1.png" alt="Sorteo BCP, ganaste S/20,000">
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="1">
+      <div class="slide-inner">
+        <div class="slide-text">
+          <h1>Pide tu Tarjeta de Crédito BCP</h1>
+          <p>Hazlo en segundos desde la web</p>
+          <a href="tarjeta-credito.html" class="slide-btn">Pídela Aquí</a>
+        </div>
+        <div class="slide-image centered">
+          <img src="imagen/2.png" alt="Tarjeta de Crédito BCP">
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div class="slide-text">
+          <h1>¡Tu préstamo viene con premios todas las semanas!</h1>
+          <p>Solicítalo desde la web o la App BCP y participa</p>
+          <a href="prestamo.html" class="slide-btn">Hazlo aquí</a>
+        </div>
+        <div class="slide-image">
+          <img src="imagen/3.png" alt="Préstamo BCP con premios">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="showcase-controls">
+    <div class="showcase-dots" id="showcaseDots">
+      <button class="dot active" data-dot="0" aria-label="Vitrina 1"></button>
+      <button class="dot" data-dot="1" aria-label="Vitrina 2"></button>
+      <button class="dot" data-dot="2" aria-label="Vitrina 3"></button>
+    </div>
+
+    <button class="showcase-playpause" id="showcasePlayPause" aria-label="Pausar">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l12-7Z"/></svg>
+    </button>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     FILA 5: ¿QUÉ NECESITAS HACER HOY? + PREAPROBADOS
+     (incluye: 8 accesos rápidos a la izquierda y
+      tarjeta "Conoce tus productos preaprobados" a la derecha)
+     ===================================================== -->
+<section class="quick">
+  <div class="quick-inner">
+
+    <!-- FILA 5 - IZQUIERDA: accesos rápidos -->
+    <div class="quick-left">
+      <h2 class="quick-title">¿Qué necesitas hacer hoy?</h2>
+      <div class="quick-grid">
+
+        <a href="abrir-cuenta.html" class="quick-item">
+          <span class="quick-icon">
+            <span class="quick-badge">Sorteo</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M4 13c0-3.3 3.1-6 7-6 1 0 1.9.17 2.7.47L15 6l2 1-.3 2.1c1.4 1 2.3 2.4 2.3 3.9 0 1-.4 1.9-1 2.7V18h-3v-1.3c-.6.1-1.3.2-2 .2s-1.4-.1-2-.2V18H8v-2.1C5.6 15 4 14.1 4 13Z"/></svg>
+          </span>
+          <span class="quick-label">Abrir una cuenta</span>
+        </a>
+
+        <a href="tarjeta-credito.html" class="quick-item">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="hv-main" x="3" y="6" width="18" height="13" rx="2"/><path class="hv-detail" d="M3 10h18"/><path class="hv-detail" d="M7 15h4"/></svg>
+          </span>
+          <span class="quick-label">Obtener una Tarjeta</span>
+        </a>
+
+        <a href="prestamo.html" class="quick-item">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M9 3h6l-1.5 3h-3L9 3Z"/><path class="hv-main" d="M10.5 6C6 9 5 13 5 15.5 5 19 8 21 12 21s7-2 7-5.5C19 13 18 9 13.5 6"/><text class="hv-dot" x="12" y="17" text-anchor="middle" font-size="6" stroke="none" fill="currentColor" font-family="Arial">S/</text></svg>
+          </span>
+          <span class="quick-label">Solicitar un Préstamo</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="hv-main" x="3" y="6" width="18" height="12" rx="2"/><circle class="hv-detail" cx="12" cy="12" r="2.5"/></svg>
+          </span>
+          <span class="quick-label">Adelantar mi Sueldo</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            <span class="quick-badge">Promo</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M5 12l1.5-4.5A2 2 0 0 1 8.4 6h7.2a2 2 0 0 1 1.9 1.5L19 12"/><rect class="hv-main" x="3" y="12" width="18" height="5" rx="2"/><circle class="hv-dot" cx="7.5" cy="14.5" r=".6" fill="currentColor"/><circle class="hv-dot" cx="16.5" cy="14.5" r=".6" fill="currentColor"/></svg>
+          </span>
+          <span class="quick-label">SOAT Virtual desde S/47.00</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path class="hv-detail" d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="quick-label">Proteger mis Tarjetas</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="hv-main" x="4" y="4" width="16" height="16" rx="2"/><path class="hv-detail" d="M9 15l6-6"/><circle class="hv-dot" cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle class="hv-dot" cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg>
+          </span>
+          <span class="quick-label">Ver mis beneficios</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon round">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle class="hv-main" cx="12" cy="12" r="9"/><path class="hv-detail" d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1.3 1-1.3 1.8v.3"/><circle class="hv-dot" cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+          </span>
+          <span class="quick-label">Ir a Ayuda Rápida</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- FILA 5 - DERECHA: tarjeta preaprobados -->
+    <div class="preapproved">
+      <span class="preapproved-tag">Mi Espacio BCP</span>
+      <div class="preapproved-body">
+        <h3>¡Conoce tus productos preaprobados!</h3>
+        <ul class="preapproved-list">
+          <li><span class="check">✓</span> Solo con tu número de documento.</li>
+          <li><span class="check">✓</span> Para clientes y no clientes BCP.</li>
+        </ul>
+
+        <!-- FILA 5 - DERECHA: formulario con desplegable DNI / RUC -->
+        <form class="preapproved-form" id="docForm" novalidate>
+          <div class="doc-select" id="docSelect">
+            <button type="button" class="doc-select-btn" id="docSelectBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="docSelectValue">DNI</span>
+              <svg class="doc-caret" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5Z"/></svg>
+            </button>
+            <ul class="doc-select-menu" role="listbox">
+              <li class="doc-option selected" role="option" data-value="DNI">DNI</li>
+              <li class="doc-option" role="option" data-value="RUC">RUC</li>
+            </ul>
+          </div>
+          <input type="text" class="doc-number" id="docNumber" placeholder="Nro Documento" inputmode="numeric" autocomplete="off" maxlength="8">
+          <button type="submit" class="btn-conocer">Conocer</button>
+        </form>
+        <p class="doc-error" id="docError"></p>
+
+        <p class="preapproved-legal">
+          Declaro conocer que esta información será utilizada únicamente para los fines de este proceso, y será tratada según lo indicado en la <strong>Política de Privacidad</strong>.
+        </p>
+      </div>
+      <!-- FILA 5 - DERECHA: imagen escudo + tarjeta (si tu archivo es .jpg o .webp, cambia la extensión) -->
+      <img class="preapproved-img" src="imagen/TARJETA.png" alt="Escudo y tarjeta BCP">
+    </div>
+
+  </div>
+</section>
+<!-- ================= FIN FILA 5 ================= -->
+
+
+<!-- =====================================================
+     FILA 6: BOTONES FLOTANTES
+     (engranaje = Política de Cookies / icono naranja = chat)
+     ===================================================== -->
+
+<!-- FILA 6 - botón engranaje (abajo izquierda) -->
+<button class="fab fab-gear" id="btnCookies" type="button" aria-label="Configuración de cookies">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+</button>
+
+<!-- FILA 6 - botón mensaje naranja (abajo derecha) -->
+<button class="fab fab-chat" id="btnChat" type="button" aria-label="Abrir chat">
+  <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M9 6h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1"/>
+    <rect x="4" y="8" width="12" height="9" rx="2" fill="currentColor"/>
+    <path d="M7 11.5h6M7 14h4" stroke="#ff7a00" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+
+<!-- FILA 6 - ventana "Comunícate con nosotros" -->
+<div class="chat-popup" id="chatPopup" aria-hidden="true">
+  <h3 class="chat-title">Comunícate con nosotros:</h3>
+  <a href="#" class="chat-whatsapp">Chatea por WhatsApp</a>
+
+  <p class="chat-subtitle">Otras opciones:</p>
+
+  <a href="prestamo.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">¿Califico para un Préstamo?</span>
+      <span class="chat-option-sub">Descúbrelo en simples pasos</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+
+  <a href="abrir-cuenta.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">Quiero abrir una cuenta</span>
+      <span class="chat-option-sub">Al instante 100% online</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+
+  <a href="#" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">Centro de Ayuda</span>
+      <span class="chat-option-sub">Preguntas frecuentes y dudas</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+</div>
+
+<!-- FILA 6 - página auxiliar "Política de Cookies" (baja desde arriba) -->
+<div class="cookies-page" id="cookiesPage" aria-hidden="true">
+  <button class="cookies-close" id="cookiesClose" type="button">
+    Cerrar
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+
+  <div class="cookies-inner">
+    <h1 class="cookies-title">Política de Cookies</h1>
+
+    <p class="cookies-text">
+      Esta web usa cookies necesarias para su funcionamiento. Consulta nuestra <a href="#">Política de Privacidad de Cookies</a> para más información. También puedes aceptar opcionalmente cookies de personalización, marketing y analítica; su gestión se realiza en “Configuración”. Si las aceptas, tu información se tratará según la cláusula de <a href="#">Consentimiento para Cookies No Necesarias</a>.
+    </p>
+    <p class="cookies-text">
+      Si autorizas, cuando visites este sitio web almacenaremos o recuperaremos información en el navegador a través de cookies no necesarias. La información que captemos permitirá que el sitio funcione como esperas que lo haga y se adecue de mejor manera a tus preferencias. No autorizar algunos tipos de cookies puede afectar tu experiencia en el sitio, así como los servicios que te podemos ofrecer. Debajo encontrarás el detalle:
+    </p>
+
+    <div class="cookies-section first">
+      <div class="cookies-row">
+        <h2>Cookies de Personalización</h2>
+        <label class="switch">
+          <input type="checkbox" aria-label="Cookies de Personalización">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+      <a href="#" class="cookies-more">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="cookies-section">
+      <div class="cookies-row">
+        <h2>Cookies de Marketing y Analítica</h2>
+        <label class="switch">
+          <input type="checkbox" aria-label="Cookies de Marketing y Analítica">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+      <a href="#" class="cookies-more">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="cookies-section">
+      <div class="cookies-row">
+        <h2>Cookies Necesarias</h2>
+        <label class="switch">
+          <input type="checkbox" checked disabled aria-label="Cookies Necesarias">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Necesitamos de ellas para que el sitio se ejecute con normalidad. No las podrás deshabilitar. Si no estas de acuerdo con ellas, deberás dejar de navegar en nuestro sitio.</p>
+
+      <div class="cookies-table">
+        <div class="th">Nombre</div>
+        <div class="th">¿Qué hace?</div>
+        <div class="th">¿Para qué las necesitamos?</div>
+
+        <div class="td">Cookies Propias</div>
+        <div class="td">Garantizan un correcto despliegue de todos los componentes del sitio</div>
+        <div class="td">Para que todo funcione como tu lo esperas.</div>
+      </div>
+    </div>
+
+    <div class="cookies-save-wrap">
+      <button class="cookies-save" id="cookiesSave" type="button">Guardar preferencias</button>
+    </div>
+  </div>
+</div>
+<!-- ================= FIN FILA 6 ================= -->
+
+<script>
+  document.getElementById('promoClose').addEventListener('click', function () {
+    document.getElementById('promoBar').style.display = 'none';
+  });
+
+  // Desplegables fila 3
+  var dropdowns = document.querySelectorAll('.dropdown');
+  var backdrop = document.getElementById('navBackdrop');
+
+  function closeAll() {
+    dropdowns.forEach(function (d) { d.classList.remove('open'); });
+    backdrop.classList.remove('show');
+  }
+
+  dropdowns.forEach(function (dropdown) {
+    var toggle = dropdown.querySelector('.dropdown-toggle');
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = dropdown.classList.contains('open');
+      closeAll();
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        backdrop.classList.add('show');
+      }
+    });
+  });
+
+  document.addEventListener('click', closeAll);
+  backdrop.addEventListener('click', closeAll);
+
+  // Vitrina / carrusel fila 4
+  (function () {
+    var slides = document.querySelectorAll('.slide');
+    var dots = document.querySelectorAll('.dot');
+    var playPauseBtn = document.getElementById('showcasePlayPause');
+    var iconPause = playPauseBtn.querySelector('.icon-pause');
+    var iconPlay = playPauseBtn.querySelector('.icon-play');
+    var current = 0;
+    var playing = true;
+    var timer = null;
+    var AUTOPLAY_MS = 5000;
+
+    function showSlide(index) {
+      current = index;
+      slides.forEach(function (s, i) {
+        s.classList.toggle('active', i === index);
+      });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      showSlide((current + 1) % slides.length);
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      timer = setInterval(nextSlide, AUTOPLAY_MS);
+    }
+
+    function stopAutoplay() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        showSlide(i);
+        if (playing) startAutoplay();
+      });
+    });
+
+    playPauseBtn.addEventListener('click', function () {
+      playing = !playing;
+      if (playing) {
+        startAutoplay();
+        iconPause.style.display = '';
+        iconPlay.style.display = 'none';
+        playPauseBtn.setAttribute('aria-label', 'Pausar');
+      } else {
+        stopAutoplay();
+        iconPause.style.display = 'none';
+        iconPlay.style.display = '';
+        playPauseBtn.setAttribute('aria-label', 'Reproducir');
+      }
+    });
+
+    startAutoplay();
+  })();
+
+  // FILA 5 - desplegable DNI / RUC + validación (DNI = 8 dígitos, RUC = 11 dígitos)
+  (function () {
+    var select = document.getElementById('docSelect');
+    var btn = document.getElementById('docSelectBtn');
+    var valueEl = document.getElementById('docSelectValue');
+    var input = document.getElementById('docNumber');
+    var form = document.getElementById('docForm');
+    var errorEl = document.getElementById('docError');
+    var options = select.querySelectorAll('.doc-option');
+
+    function requiredLength() {
+      return valueEl.textContent === 'RUC' ? 11 : 8;
+    }
+
+    function clearError() {
+      input.classList.remove('error');
+      errorEl.style.display = 'none';
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = select.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    options.forEach(function (opt) {
+      opt.addEventListener('click', function (e) {
+        e.stopPropagation();
+        options.forEach(function (o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        valueEl.textContent = opt.dataset.value;
+        input.maxLength = requiredLength();
+        input.value = '';
+        clearError();
+        select.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', function () {
+      select.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Solo números y máximo 8 (DNI) u 11 (RUC)
+    input.addEventListener('input', function () {
+      input.value = input.value.replace(/\D/g, '').slice(0, requiredLength());
+      clearError();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var len = requiredLength();
+      if (input.value.length !== len) {
+        input.classList.add('error');
+        errorEl.textContent = valueEl.textContent === 'RUC'
+          ? 'Ingresa un RUC de 11 dígitos.'
+          : 'Ingresa un DNI de 8 dígitos.';
+        errorEl.style.display = 'block';
+      } else {
+        clearError();
+      }
+    });
+  })();
+
+  // FILA 6 - engranaje (Política de Cookies) y chat
+  (function () {
+    var gearBtn = document.getElementById('btnCookies');
+    var cookiesPage = document.getElementById('cookiesPage');
+    var cookiesClose = document.getElementById('cookiesClose');
+    var cookiesSave = document.getElementById('cookiesSave');
+
+    var chatBtn = document.getElementById('btnChat');
+    var chatPopup = document.getElementById('chatPopup');
+
+    function openCookies() {
+      cookiesPage.classList.add('open');
+      cookiesPage.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCookies() {
+      cookiesPage.classList.remove('open');
+      cookiesPage.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function openChat() {
+      chatPopup.classList.add('open');
+      chatPopup.setAttribute('aria-hidden', 'false');
+      chatBtn.classList.add('open');
+      chatBtn.setAttribute('aria-label', 'Cerrar chat');
+    }
+
+    function closeChat() {
+      chatPopup.classList.remove('open');
+      chatPopup.setAttribute('aria-hidden', 'true');
+      chatBtn.classList.remove('open');
+      chatBtn.setAttribute('aria-label', 'Abrir chat');
+    }
+
+    gearBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeChat();
+      openCookies();
+    });
+
+    cookiesClose.addEventListener('click', closeCookies);
+    cookiesSave.addEventListener('click', closeCookies);
+
+    chatBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (chatPopup.classList.contains('open')) {
+        closeChat();
+      } else {
+        openChat();
+      }
+    });
+
+    chatPopup.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', closeChat);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeCookies();
+        closeChat();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="qu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>Runasimi | Banco de Crédito del Perú</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ===== FILA 1: FRANJA AZUL-MORADO-ROJO ===== */
+.promo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  height: 32px;
+  background: linear-gradient(90deg, #0033a0 0%, #0033a0 35%, #9b2fd9 60%, #ff2d78 100%);
+}
+
+.promo-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.promo-emoji {
+  font-size: 13px;
+}
+
+.promo-link {
+  color: #fff;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.promo-close {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.promo-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== FILA 2: FRANJA CELESTE ===== */
+.sub-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  padding-left: max(40px, calc((100% - 1440px) / 2));
+  padding-right: max(40px, calc((100% - 1440px) / 2));
+  background: #eaf1fb;
+}
+
+.sub-nav {
+  display: flex;
+  gap: 28px;
+  height: 100%;
+}
+
+.sub-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  border-bottom: 3px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.sub-link:hover {
+  color: #0033a0;
+}
+
+.sub-link.active {
+  color: #0033a0;
+  border-bottom: 3px solid #ff6b00;
+}
+
+.lang-switch {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  line-height: 1;
+}
+
+.lang-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #4a5568;
+  line-height: 1;
+}
+
+.lang-link.active {
+  color: #0033a0;
+}
+
+.lang-divider {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: #a0aec0;
+  line-height: 1;
+}
+
+/* ===== FILA 3: NAVEGACION PRINCIPAL ===== */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 72px;
+  padding-left: max(40px, calc((100% - 1440px) / 2));
+  padding-right: max(40px, calc((100% - 1440px) / 2));
+  background: #ffffff;
+  border-bottom: 1px solid #eef1f6;
+  position: relative;
+  z-index: 50;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0033a0;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.logo-arrow {
+  color: #ff6b00;
+  font-weight: 900;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a2e;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  border-radius: 24px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-item:hover {
+  background: #d7e3f5;
+}
+
+.nav-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.chevron svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.2;
+}
+
+.dropdown.open .chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown.open .nav-item {
+  background: #cfe3fb;
+  color: #1a56db;
+}
+
+.dropdown.open .nav-item:hover {
+  background: #bdd7f7;
+}
+
+/* Fondo oscuro detrás del desplegable */
+.nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 30, 0.55);
+  z-index: 40;
+}
+
+.nav-backdrop.show {
+  display: block;
+}
+
+/* Menú desplegable */
+.dropdown-menu {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  min-width: 300px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  z-index: 60;
+}
+
+.dropdown.open .dropdown-menu {
+  display: flex;
+}
+
+.dd-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  color: #1a1a2e;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.dd-item:hover {
+  background: #f3f5f9;
+}
+
+.dd-item.highlighted {
+  background: #f0f2f5;
+}
+
+.dd-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  color: #1a56db;
+  flex-shrink: 0;
+}
+
+.dd-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dd-text {
+  flex: 1;
+}
+
+.dd-badge {
+  background: #16c784;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 10px;
+  margin-right: 4px;
+}
+
+.dd-arrow {
+  color: #a0aec0;
+  font-size: 16px;
+}
+
+/* Botones de la derecha */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.btn-buscar,
+.btn-abrir-cuenta,
+.btn-banca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 24px;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.btn-buscar {
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #1a1a2e;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(100deg, #a435c9, #2f5be0) border-box;
+}
+
+.btn-buscar:hover {
+  background: #eef1f6;
+}
+
+.search-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.search-circle svg {
+  width: 14px;
+  height: 14px;
+}
+
+.btn-abrir-cuenta {
+  padding: 10px 18px;
+  color: #4a5568;
+  border: 1px solid #dde2ea;
+  background: #fff;
+}
+
+.btn-abrir-cuenta:hover {
+  background: #eef1f6;
+}
+
+.icon-lock-open,
+.icon-lock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-lock-open svg,
+.icon-lock svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-banca {
+  padding: 10px 20px;
+  color: #fff;
+  background: #ff6b00;
+}
+
+.btn-banca:hover {
+  background: #e65c00;
+}
+
+/* ===== FILA 4: VITRINA / CARRUSEL ===== */
+.showcase {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background: #d6e4fb;
+  overflow: hidden;
+}
+
+.showcase-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide-inner {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 32px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 max(40px, calc((100% - 1440px) / 2));
+}
+
+.slide-text {
+  max-width: 520px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.slide-text h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  color: #0033a0;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.slide-text p {
+  font-size: 17px;
+  color: #1a3a6b;
+  margin-bottom: 28px;
+}
+
+.slide-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  background: #ff6b00;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 28px;
+  transition: background 0.2s;
+}
+
+.slide-btn:hover {
+  background: #e65c00;
+}
+
+.slide-image {
+  flex: 1;
+  height: 100%;
+  position: relative;
+}
+
+/* La imagen llena toda la altura de la vitrina (sin franjas arriba ni abajo)
+   y respeta el margen lateral, alineada con los botones de la barra */
+.slide-image img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+}
+
+@media (max-width: 1100px) {
+  .slide-image img { height: 80%; }
+}
+
+/* Controles: puntos al CENTRO y play/pausa a la derecha */
+.showcase-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0 auto;
+  padding: 0 max(40px, calc((100% - 1440px) / 2));
+  pointer-events: none;
+}
+
+.showcase-dots {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8px 10px;
+  border-radius: 20px;
+  pointer-events: auto;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #aebbd6;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.dot.active {
+  background: #0033a0;
+  transform: scale(1.2);
+}
+
+.showcase-playpause {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(60, 70, 90, 0.55);
+  color: #fff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.2s;
+}
+
+.showcase-playpause:hover {
+  background: rgba(40, 50, 70, 0.75);
+}
+
+.showcase-playpause svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 900px) {
+  .showcase,
+  .showcase-track,
+  .slide {
+    height: auto;
+  }
+
+  .slide-inner {
+    flex-direction: column;
+    text-align: center;
+    height: auto;
+    padding-top: 40px;
+    padding-bottom: 110px;
+  }
+
+  .slide-text {
+    max-width: 100%;
+  }
+
+  .slide-image {
+    height: 280px;
+    width: 100%;
+    position: relative;
+  }
+
+  .slide-image img {
+    height: 100%;
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .slide-btn {
+    margin: 0 auto;
+  }
+}
+
+/* =====================================================
+   FILA 5: ¿QUÉ NECESITAS HACER HOY? + PREAPROBADOS
+   ===================================================== */
+.quick {
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #eef3fc 100%);
+  padding: 56px 0 64px;
+}
+
+.quick-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 max(40px, calc((100% - 1440px) / 2));
+}
+
+/* FILA 5 - IZQUIERDA: accesos rápidos */
+.quick-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0033a0;
+  margin-bottom: 32px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 96px);
+  gap: 24px 40px;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  color: #4a5568;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.quick-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 14px;
+  color: #0033a0;
+  box-shadow: 0 2px 8px rgba(0, 51, 160, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.quick-icon.round { border-radius: 50%; }
+
+.quick-icon svg { width: 30px; height: 30px; }
+
+.quick-item:hover .quick-icon {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 51, 160, 0.22);
+}
+
+.quick-badge {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  background: #1a56db;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 8px 8px 0 8px;
+}
+
+/* FILA 5 - DERECHA: tarjeta de preaprobados */
+.preapproved {
+  position: relative;
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px 40px 28px;
+  box-shadow: 0 4px 16px rgba(0, 51, 160, 0.15);
+  margin-top: 16px;
+}
+
+.preapproved-tag {
+  position: absolute;
+  top: -14px;
+  left: -2px;
+  background: #1a56db;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px 8px 8px 0;
+}
+
+.preapproved-body { max-width: 100%; }
+
+.preapproved h3,
+.preapproved-list {
+  max-width: 62%;
+}
+
+.preapproved h3 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #0033a0;
+  margin-bottom: 14px;
+}
+
+.preapproved-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  color: #1a1a2e;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border: 1.5px solid #1a56db;
+  border-radius: 50%;
+  color: #1a56db;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.preapproved-form {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+/* FILA 5 - DERECHA: desplegable DNI / RUC */
+.doc-select {
+  position: relative;
+}
+
+.doc-select-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #8a97b5;
+  border-radius: 8px 0 0 8px;
+  background: #fff;
+  color: #1a1a2e;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.doc-caret {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+
+.doc-select.open .doc-caret {
+  transform: rotate(180deg);
+}
+
+.doc-select-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 84px;
+  padding: 8px 0;
+  list-style: none;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 51, 160, 0.22);
+  z-index: 20;
+}
+
+.doc-select.open .doc-select-menu {
+  display: block;
+}
+
+.doc-option {
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #1a1a2e;
+  cursor: pointer;
+}
+
+.doc-option:hover {
+  background: #f3f5f9;
+}
+
+.doc-option.selected {
+  color: #1a56db;
+}
+
+/* FILA 5 - DERECHA: campo Nro Documento */
+.doc-number {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 12px;
+  border: 1px solid #8a97b5;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  font-size: 16px;
+  color: #1a1a2e;
+  background: #fff;
+  outline: none;
+}
+
+.doc-number:focus { border-color: #1a56db; }
+
+/* FILA 5 - DERECHA: texto "Nro Documento" sombreado (placeholder) */
+input.doc-number::placeholder {
+  color: #9aa3b5 !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+input.doc-number::-webkit-input-placeholder {
+  color: #9aa3b5 !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+input.doc-number::-moz-placeholder {
+  color: #9aa3b5 !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+input.doc-number:focus::placeholder {
+  color: #c3c9d6 !important;
+}
+
+.doc-number.error { border-color: #d93025; }
+
+.doc-error {
+  display: none;
+  margin: -12px 0 14px;
+  font-size: 12px;
+  color: #d93025;
+}
+
+.btn-conocer {
+  margin-left: 14px;
+  flex-shrink: 0;
+  height: 42px;
+  padding: 0 24px;
+  background: #ff6b00;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-conocer:hover { background: #e65c00; }
+
+.preapproved-legal {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #8a97b5;
+}
+
+/* FILA 5 - DERECHA: imagen escudo + tarjeta (sobresale arriba a la derecha) */
+.preapproved-img {
+  position: absolute;
+  top: -16px;
+  right: -18px;
+  height: 58%;
+  width: auto;
+}
+
+@media (max-width: 1100px) {
+  .quick-inner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+  }
+  .preapproved h3,
+  .preapproved-list { max-width: 100%; }
+  .preapproved-img { display: none; }
+}
+
+/* =====================================================
+   FILA 6: BOTONES FLOTANTES (ENGRANAJE COOKIES + CHAT)
+   ===================================================== */
+
+/* FILA 6 - botones redondos */
+.fab {
+  position: fixed;
+  bottom: 16px;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  z-index: 900;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.fab:hover {
+  transform: scale(1.06);
+}
+
+.fab-gear {
+  left: 16px;
+  background: #9aa0ad;
+}
+
+.fab-gear:hover {
+  background: #868d9b;
+}
+
+.fab-gear svg {
+  width: 28px;
+  height: 28px;
+}
+
+.fab-chat {
+  right: 16px;
+  background: #ff7a00;
+  z-index: 950;
+}
+
+.fab-chat:hover {
+  background: #f06e00;
+}
+
+.fab-chat svg {
+  width: 26px;
+  height: 26px;
+}
+
+.fab-chat .icon-close {
+  display: none;
+}
+
+.fab-chat.open .icon-chat {
+  display: none;
+}
+
+.fab-chat.open .icon-close {
+  display: block;
+}
+
+/* FILA 6 - ventana "Comunícate con nosotros" */
+.chat-popup {
+  position: fixed;
+  right: 16px;
+  bottom: 84px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 22px 16px 6px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 51, 160, 0.22);
+  z-index: 940;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s linear 0.25s;
+}
+
+.chat-popup.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s;
+}
+
+.chat-popup::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  right: 30px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: 4px 4px 8px rgba(0, 51, 160, 0.1);
+  z-index: -1;
+}
+
+.chat-title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1f2a44;
+  margin-bottom: 18px;
+}
+
+.chat-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 24px;
+  background: #6dc50f;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.chat-whatsapp:hover {
+  background: #5db10a;
+}
+
+.chat-subtitle {
+  margin: 20px 0 6px;
+  font-size: 15px;
+  color: #1f2a44;
+}
+
+.chat-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 4px 16px 60px;
+  border-bottom: 1px solid #e3e6ec;
+  color: #1f2a44;
+  transition: background 0.2s;
+}
+
+.chat-option:last-child {
+  border-bottom: none;
+}
+
+.chat-option:hover {
+  background: #f5f8fd;
+}
+
+.chat-option-text {
+  flex: 1;
+}
+
+.chat-option-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0033a0;
+  margin-bottom: 6px;
+}
+
+.chat-option-sub {
+  display: block;
+  font-size: 13px;
+  color: #4a5568;
+}
+
+.chat-option-arrow {
+  width: 22px;
+  height: 22px;
+  color: #4a5568;
+  flex-shrink: 0;
+}
+
+/* FILA 6 - página auxiliar "Política de Cookies" (baja desde arriba) */
+.cookies-page {
+  position: fixed;
+  inset: 0;
+  background: #f8f8f8;
+  z-index: 2000;
+  overflow-y: auto;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 0.45s ease, visibility 0s linear 0.45s;
+}
+
+.cookies-page.open {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.45s ease, visibility 0s;
+}
+
+.cookies-close {
+  position: absolute;
+  top: 36px;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #ff6b00;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cookies-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cookies-inner {
+  max-width: 1210px;
+  margin: 0 auto;
+  padding: 80px 24px 70px;
+}
+
+.cookies-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #0033a0;
+  margin-bottom: 24px;
+}
+
+.cookies-text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4a5568;
+  margin-bottom: 16px;
+}
+
+.cookies-text a {
+  color: #ff6b00;
+}
+
+.cookies-section {
+  padding: 26px 0 22px;
+  border-top: 1px solid #dcdcdc;
+}
+
+.cookies-section.first {
+  border-top: none;
+  margin-top: 28px;
+}
+
+.cookies-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cookies-row h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0033a0;
+}
+
+.cookies-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ff6b00;
+}
+
+.cookies-more svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* FILA 6 - interruptores */
+.switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #d4d8e2;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s;
+}
+
+.switch input:checked + .slider {
+  background: #ff6b00;
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.switch input:disabled + .slider {
+  background: #c5cad6;
+  cursor: not-allowed;
+}
+
+/* FILA 6 - tabla de cookies necesarias */
+.cookies-table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 24px;
+  margin-top: 30px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4a5568;
+}
+
+.cookies-table .th {
+  font-weight: 700;
+  color: #4a5568;
+}
+
+.cookies-table .td {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.cookies-save-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 40px;
+}
+
+.cookies-save {
+  height: 40px;
+  padding: 0 16px;
+  background: #ff6b00;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cookies-save:hover {
+  background: #e65c00;
+}
+
+@media (max-width: 700px) {
+  .cookies-table {
+    grid-template-columns: 1fr;
+  }
+  .cookies-close {
+    top: 16px;
+    right: 16px;
+  }
+  .cookies-inner {
+    padding-top: 64px;
+  }
+}
+/* ===================== AJUSTES PÁGINA PYMES ===================== */
+.promo-text { color: #fff; }
+.lang-link.active { border-bottom: 3px solid #ff6b00; }
+
+.showcase { height: 440px; background: #d9e7fb; }
+
+.slide-text { padding-left: 0; max-width: 600px; }
+.slide-text h1 { color: #0a2a8a; font-size: 46px; }
+.slide-text p  { color: #1a3a9a; }
+
+.slide-image svg.art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 520 / 440;
+  display: block;
+}
+
+/* puntos grises con punto activo azul, como en el modelo */
+.showcase-dots { background: rgba(125, 130, 140, 0.75); }
+.dot { background: #e9ebf0; }
+.dot.active { background: #1a56db; transform: scale(1.1); }
+
+@media (max-width: 1100px) {
+  .slide-image svg.art { height: 80%; }
+}
+@media (max-width: 900px) {
+  .showcase { height: auto; }
+  .slide-text { padding-left: 0; }
+  .slide-image svg.art { height: 100%; right: 50%; transform: translateX(50%); }
+}
+
+/* ===== HOVER DE LOS ICONOS "¿QUÉ NECESITAS HACER HOY?": se rellenan de azul oscuro ===== */
+.quick-icon svg .hv-main, .quick-icon svg .hv-detail, .quick-icon svg .hv-dot { transition: fill 0.2s, stroke 0.2s; }
+.quick-item:hover .quick-icon svg .hv-main   { fill: #0033a0; }
+.quick-item:hover .quick-icon svg .hv-detail { stroke: #fff; }
+.quick-item:hover .quick-icon svg .hv-dot    { fill: #fff; stroke: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gOrangeE" x1="0.2" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#ee5a0c"/><stop offset="1" stop-color="#d8420c"/></linearGradient>
+    <linearGradient id="gBlueE" x1="0" y1="0.3" x2="1" y2="0.8"><stop offset="0" stop-color="#16339f"/><stop offset="1" stop-color="#4a2f8f"/></linearGradient>
+  </defs>
+</svg>
+
+<!--FILA 1 FRANJA AZUL CON ROJO-->
+<div class="promo-bar" id="promoBar">
+  <a href="#" class="promo-text">
+    <span class="promo-emoji">🚀</span>
+    Telecrédito nisqaman chiqanmanta yaykuy hinaspa negocioykita kamachiy. Kayman yaykuy
+    <span class="promo-link">→</span>
+  </a>
+  <button class="promo-close" id="promoClose" aria-label="Cerrar banner">✕</button>
+</div>
+
+<!--FILA 2 FRANJA CELESTE-->
+<div class="sub-bar">
+  <nav class="sub-nav">
+    <a href="quechua-personas.html" class="sub-link">Runakuna</a>
+    <a href="quechua.html" class="sub-link">PyMES</a>
+    <a href="quechua-empresas.html" class="sub-link active">Empresakuna</a>
+  </nav>
+  <div class="lang-switch">
+    <a href="empresas.html" class="lang-link">Español</a>
+    <span class="lang-divider">/</span>
+    <a href="#" class="lang-link active">Runasimi</a>
+  </div>
+</div>
+
+<!--FILA 3 NAVEGACION PRINCIPAL-->
+<div class="main-nav">
+  <a href="quechua-personas.html" class="logo"><span class="logo-arrow">&gt;</span>BCP<span class="logo-arrow">&gt;</span></a>
+
+  <nav class="nav-links">
+
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Rurukuna</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13c0-3.3 3.1-6 7-6 1 0 1.9.17 2.7.47L15 6l2 1-.3 2.1c1.4 1 2.3 2.4 2.3 3.9 0 1-.4 1.9-1 2.7V18h-3v-1.3c-.6.1-1.3.2-2 .2s-1.4-.1-2-.2V18H8v-2.1C5.6 15 4 14.1 4 13Z"/><circle cx="14" cy="11" r=".6" fill="currentColor"/><path d="M4 13H2.5"/></svg></span>
+          <span class="dd-text">Cuentas</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span>
+          <span class="dd-text">Tarjetas</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="3"/><circle cx="12" cy="12.5" r="2.3"/></svg></span>
+          <span class="dd-text">Préstamos</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="dd-text">Seguros</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V11"/><path d="M10 20V7"/><path d="M16 20V13"/><path d="M4 20h16"/></svg></span>
+          <span class="dd-text">Inversiones</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h13"/><path d="M14 4l3 3-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3 3 3"/></svg></span>
+          <span class="dd-text">Tipo de cambio</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7h5.6c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span>
+          <span class="dd-text">Servicios</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Soluciones Digitales nisqa</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+          <span class="dd-text">Banca Móvil</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="banca-internet.html" class="dd-item highlighted">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+          <span class="dd-text">Banca por Internet</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><text x="12" y="16" text-anchor="middle" font-size="9" stroke="none" fill="currentColor" font-family="Arial">S/</text></svg></span>
+          <span class="dd-text">Yape</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><text x="12" y="16" text-anchor="middle" font-size="7" stroke="none" fill="currentColor" font-family="Arial">iO</text></svg></span>
+          <span class="dd-text">Tarjeta de Crédito iO</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h13"/><path d="M14 4l3 3-3 3"/><path d="M20 17H7"/><path d="M10 14l-3 3 3 3"/></svg></span>
+          <span class="dd-text">Pago Automático</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .8 1.7h5.6c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/></svg></span>
+          <span class="dd-text">Otras soluciones</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Beneficiokuna</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.5-4.5"/></svg></span>
+          <span class="dd-text">Programa de Lealtad Qore</span>
+          <span class="dd-badge">Nuevo</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 13c0-3.3 3.1-6 7-6s7 2.7 7 6-3.1 6-7 6a8 8 0 0 1-2.7-.47L5 19l1-3.4C4.5 14.7 4 13.9 4 13Z"/><path d="M11 10v6"/></svg></span>
+          <span class="dd-text">Mundo Cuenta Sueldo QORE</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span>
+          <span class="dd-text">Mundo Tarjetas de Crédito</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="dd-text">Cuotas Sin Intereses</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19l3-9 4 6 2-4 5 7"/><circle cx="18" cy="6" r="2.5"/></svg></span>
+          <span class="dd-text">Mi Espacio BCP</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    
+    <div class="dropdown">
+      <button class="nav-item dropdown-toggle" type="button">
+        <span class="nav-label">Yanapakuy hina...</span> <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+      <div class="dropdown-menu">
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1.3 1-1.3 1.8v.3"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></span>
+          <span class="dd-text">Centro de Ayuda</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5c2-1 5-1 7 0v13c-2-1-5-1-7 0v-13Z"/><path d="M20 5.5c-2-1-5-1-7 0v13c2-1 5-1 7 0v-13Z"/></svg></span>
+          <span class="dd-text">Cursos Virtuales ABC</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="11" rx="3"/><circle cx="12" cy="12.5" r="2.3"/></svg></span>
+          <span class="dd-text">Facilidades de Pago</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path d="M12 9v4"/><circle cx="12" cy="15.5" r=".6" fill="currentColor"/></svg></span>
+          <span class="dd-text">Alerta fraude</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+          <span class="dd-text">Ubícanos</span>
+          <span class="dd-arrow">›</span>
+        </a>
+        <a href="#" class="dd-item">
+          <span class="dd-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="17" cy="15" r="2.3"/><path d="M17 14v1.2l.8.6"/></svg></span>
+          <span class="dd-text">Procesos pendientes</span>
+          <span class="dd-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+
+
+  </nav>
+
+  <div class="nav-actions">
+    <a href="buscar.html" target="_blank" rel="noopener" class="btn-buscar">
+      <span class="search-circle"><svg viewBox="0 0 24 24" fill="none" stroke="#2f5be0" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></span>
+      Maskay
+    </a>
+    <a href="#" class="btn-banca">
+      <span class="icon-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+      Telecrédito nisqaman riy
+    </a>
+  </div>
+</div>
+
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<!--FILA 4 VITRINA / CARRUSEL-->
+<div class="showcase">
+  <div class="showcase-track">
+
+    <div class="slide active" data-slide="0" data-bg="#d9e7fb">
+      <div class="slide-inner">
+        <div class="slide-text">
+          <h1>Telecrédito BCP<br>nisqawan empresaykita<br>kamachiy</h1>
+          <p>Web kaqmanta chaymanta app kaqmanta mana manchay llamk'ay</p>
+          <a href="#" class="slide-btn">Kunanpacha yaykuy</a>
+        </div>
+        <div class="slide-image">
+          <svg class="art" viewBox="0 0 520 440" aria-hidden="true">
+      <path d="M300 0C430 0 504 80 514 180C524 290 472 380 382 440L186 440C250 370 262 280 240 200C220 120 250 30 300 0Z" fill="url(#gOrangeE)"/>
+      <path d="M0 440C16 370 80 330 170 305C230 290 282 300 304 340C314 380 304 410 292 440Z" fill="url(#gBlueE)"/>
+      <!-- laptop -->
+      <path d="M186 116L410 96L422 292L206 318Z" fill="#2a2d33"/>
+      <path d="M194 124L403 105L413 284L213 308Z" fill="#f4f6fc"/>
+      <path d="M194 124L403 105L404 122L196 140Z" fill="#e6e3f7"/>
+      <path d="M200 150L258 146L259 168L202 172Z" fill="#dff3ea"/><path d="M270 145L330 141L331 163L271 167Z" fill="#e8e1fb"/><path d="M342 140L396 136L397 158L343 162Z" fill="#dbe8fb"/>
+      <path d="M204 192L398 172L399 178L205 199Z" fill="#c9cfdd"/><path d="M205 214L398 194L399 200L206 221Z" fill="#c9cfdd"/><path d="M206 236L398 216L399 222L207 243Z" fill="#c9cfdd"/><path d="M207 258L398 238L399 244L208 265Z" fill="#c9cfdd"/>
+      <path d="M206 318L422 292L508 334L262 378Z" fill="#c4c7cf"/>
+      <path d="M244 330L418 309L470 333L282 358Z" fill="#8c909a"/>
+      <path d="M262 378L508 334L508 340L262 386Z" fill="#9a9da6"/>
+      <!-- teléfono -->
+      <g transform="rotate(4 135 310)">
+        <rect x="96" y="226" width="76" height="156" rx="11" fill="#15171c"/>
+        <rect x="100" y="230" width="68" height="148" rx="8" fill="#fff"/>
+        <rect x="100" y="230" width="68" height="20" rx="8" fill="#0a2a8a"/>
+        <rect x="106" y="262" width="56" height="18" rx="4" fill="#dff3ea"/><rect x="106" y="286" width="56" height="18" rx="4" fill="#e8e1fb"/>
+        <rect x="106" y="318" width="56" height="5" rx="2" fill="#c9cfdd"/><rect x="106" y="330" width="40" height="5" rx="2" fill="#c9cfdd"/><rect x="106" y="342" width="48" height="5" rx="2" fill="#c9cfdd"/>
+      </g>
+      <!-- fichas flotantes -->
+      <g transform="translate(82 132) rotate(24)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-2.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Carta</text><text x="0" y="10.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Fianza</text></g>
+      <g transform="translate(48 262) rotate(-24)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-2.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Letras y</text><text x="0" y="10.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Facturas</text></g>
+      <g transform="translate(232 64) rotate(-24)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-2.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Pagos</text><text x="0" y="10.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Masivos</text></g>
+      <g transform="translate(402 92) rotate(-30)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="4.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Factoring</text></g>
+      <g transform="translate(468 250) rotate(-18)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-4" text-anchor="middle" font-size="11" font-weight="800" font-style="italic" fill="#0a2a8a">Telecrédito</text><text x="0" y="14" text-anchor="middle" font-size="15" font-weight="900" font-style="italic" fill="#0a2a8a"><tspan fill="#ff6b00">&gt;</tspan>BCP<tspan fill="#ff6b00">&gt;</tspan></text></g>
+    </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" data-slide="1" data-bg="#d9e7fb">
+      <div class="slide-inner">
+        <div class="slide-text">
+          <h1>Proveedorniykikunata llamkaqniykikunatapas pagay</h1>
+          <p>Telecrédito nisqamanta nisyu pagokuna</p>
+          <a href="#" class="slide-btn">Astawan yachay</a>
+        </div>
+        <div class="slide-image">
+          <svg class="art" viewBox="0 0 520 440" aria-hidden="true">
+      <path d="M300 0C430 0 504 80 514 180C524 290 472 380 382 440L186 440C250 370 262 280 240 200C220 120 250 30 300 0Z" fill="url(#gOrangeE)"/>
+      <path d="M0 440C16 370 80 330 170 305C230 290 282 300 304 340C314 380 304 410 292 440Z" fill="url(#gBlueE)"/>
+      <!-- laptop -->
+      <path d="M186 116L410 96L422 292L206 318Z" fill="#2a2d33"/>
+      <path d="M194 124L403 105L413 284L213 308Z" fill="#f4f6fc"/>
+      <path d="M194 124L403 105L404 122L196 140Z" fill="#e6e3f7"/>
+      <path d="M200 150L258 146L259 168L202 172Z" fill="#dff3ea"/><path d="M270 145L330 141L331 163L271 167Z" fill="#e8e1fb"/><path d="M342 140L396 136L397 158L343 162Z" fill="#dbe8fb"/>
+      <path d="M204 192L398 172L399 178L205 199Z" fill="#c9cfdd"/><path d="M205 214L398 194L399 200L206 221Z" fill="#c9cfdd"/><path d="M206 236L398 216L399 222L207 243Z" fill="#c9cfdd"/><path d="M207 258L398 238L399 244L208 265Z" fill="#c9cfdd"/>
+      <path d="M206 318L422 292L508 334L262 378Z" fill="#c4c7cf"/>
+      <path d="M244 330L418 309L470 333L282 358Z" fill="#8c909a"/>
+      <path d="M262 378L508 334L508 340L262 386Z" fill="#9a9da6"/>
+      <!-- teléfono -->
+      <g transform="rotate(4 135 310)">
+        <rect x="96" y="226" width="76" height="156" rx="11" fill="#15171c"/>
+        <rect x="100" y="230" width="68" height="148" rx="8" fill="#fff"/>
+        <rect x="100" y="230" width="68" height="20" rx="8" fill="#0a2a8a"/>
+        <rect x="106" y="262" width="56" height="18" rx="4" fill="#dff3ea"/><rect x="106" y="286" width="56" height="18" rx="4" fill="#e8e1fb"/>
+        <rect x="106" y="318" width="56" height="5" rx="2" fill="#c9cfdd"/><rect x="106" y="330" width="40" height="5" rx="2" fill="#c9cfdd"/><rect x="106" y="342" width="48" height="5" rx="2" fill="#c9cfdd"/>
+      </g>
+      <!-- fichas flotantes -->
+      <g transform="translate(82 132) rotate(24)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-2.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Carta</text><text x="0" y="10.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Fianza</text></g>
+      <g transform="translate(48 262) rotate(-24)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-2.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Letras y</text><text x="0" y="10.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Facturas</text></g>
+      <g transform="translate(232 64) rotate(-24)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-2.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Pagos</text><text x="0" y="10.5" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Masivos</text></g>
+      <g transform="translate(402 92) rotate(-30)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="4.0" text-anchor="middle" font-size="12" font-weight="700" fill="#0a2a8a">Factoring</text></g>
+      <g transform="translate(468 250) rotate(-18)"><rect x="-37" y="-37" width="74" height="74" rx="15" fill="#fff" stroke="#dde2ee" stroke-width="2"/><text x="0" y="-4" text-anchor="middle" font-size="11" font-weight="800" font-style="italic" fill="#0a2a8a">Telecrédito</text><text x="0" y="14" text-anchor="middle" font-size="15" font-weight="900" font-style="italic" fill="#0a2a8a"><tspan fill="#ff6b00">&gt;</tspan>BCP<tspan fill="#ff6b00">&gt;</tspan></text></g>
+    </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="showcase-controls">
+    <div class="showcase-dots" id="showcaseDots"><button class="dot active" data-dot="0" aria-label="Vitrina 1"></button><button class="dot" data-dot="1" aria-label="Vitrina 2"></button></div>
+
+    <button class="showcase-playpause" id="showcasePlayPause" aria-label="Pausar">
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M8 5v14l12-7Z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- =====================================================
+     FILA 5: ¿QUÉ NECESITAS HACER HOY? + PREAPROBADOS
+     (incluye: 8 accesos rápidos a la izquierda y
+      tarjeta "Conoce tus productos preaprobados" a la derecha)
+     ===================================================== -->
+<section class="quick">
+  <div class="quick-inner">
+
+    <!-- FILA 5 - IZQUIERDA: accesos rápidos -->
+    <div class="quick-left">
+      <h2 class="quick-title">¿Imatan kunan p’unchay<br>ruwanayki?</h2>
+      <div class="quick-grid">
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            <span class="quick-badge">Online</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/><path class="hv-detail" d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <span class="quick-label">Telecrédito nisqaman yaykuy</span>
+        </a>
+
+        <a href="abrir-cuenta.html" class="quick-item">
+          <span class="quick-icon">
+            <span class="quick-badge">Online</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="hv-main" x="3" y="6" width="18" height="13" rx="2"/><path class="hv-detail" d="M3 10h18"/><path class="hv-detail" d="M7 15h4"/></svg>
+          </span>
+          <span class="quick-label">Huk empresa yupayta kichay</span>
+        </a>
+
+        <a href="prestamo.html" class="quick-item">
+          <span class="quick-icon">
+            <span class="quick-badge">Online</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M9 3h6l-1.5 3h-3L9 3Z"/><path class="hv-main" d="M10.5 6C6 9 5 13 5 15.5 5 19 8 21 12 21s7-2 7-5.5C19 13 18 9 13.5 6"/></svg>
+          </span>
+          <span class="quick-label">Llamk'ana qullqita mañakuy</span>
+        </a>
+
+        <a href="tarjeta-credito.html" class="quick-item">
+          <span class="quick-icon">
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="hv-main" x="2" y="7" width="20" height="11" rx="3"/><circle class="hv-detail" cx="12" cy="12.5" r="2.3"/></svg>
+          </span>
+          <span class="quick-label">Tarjetata chaskiy</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path class="hv-main" d="M12 3l7 3v5c0 5-3.2 8.5-7 10-3.8-1.5-7-5-7-10V6l7-3Z"/></svg>
+          </span>
+          <span class="quick-label">Empresaykita amachay</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon">
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect class="hv-main" x="4" y="4" width="16" height="16" rx="2"/><path class="hv-detail" d="M9 15l6-6"/><circle class="hv-dot" cx="9.5" cy="9.5" r=".8" fill="currentColor"/><circle class="hv-dot" cx="14.5" cy="14.5" r=".8" fill="currentColor"/></svg>
+          </span>
+          <span class="quick-label">Qhawariy allinniykunata</span>
+        </a>
+
+        <a href="#" class="quick-item">
+          <span class="quick-icon round">
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle class="hv-main" cx="12" cy="12" r="9"/><path class="hv-detail" d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1.3 1-1.3 1.8v.3"/><circle class="hv-dot" cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+          </span>
+          <span class="quick-label">Ir a Ayuda Rápida</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FILA 5 - DERECHA: tarjeta preaprobados -->
+    <div class="preapproved">
+      <span class="preapproved-tag">Mi Espacio BCP</span>
+      <div class="preapproved-body">
+        <h3>¡Ñawpaqmanta aprobasqa ruruykikunata tariy!</h3>
+        <ul class="preapproved-list">
+          <li><span class="check">✓</span> Documentoykipa numeronwanlla.</li>
+          <li><span class="check">✓</span> BCP clientekunapaq chaymanta mana clientekunapaq.</li>
+        </ul>
+
+        <!-- FILA 5 - DERECHA: formulario con desplegable DNI / RUC -->
+        <form class="preapproved-form" id="docForm" novalidate>
+          <div class="doc-select" id="docSelect">
+            <button type="button" class="doc-select-btn" id="docSelectBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span id="docSelectValue">DNI</span>
+              <svg class="doc-caret" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5Z"/></svg>
+            </button>
+            <ul class="doc-select-menu" role="listbox">
+              <li class="doc-option selected" role="option" data-value="DNI">DNI</li>
+              <li class="doc-option" role="option" data-value="RUC">RUC</li>
+            </ul>
+          </div>
+          <input type="text" class="doc-number" id="docNumber" placeholder="Nro Documento" inputmode="numeric" autocomplete="off" maxlength="8">
+          <button type="submit" class="btn-conocer">Conocer</button>
+        </form>
+        <p class="doc-error" id="docError"></p>
+
+        <p class="preapproved-legal">
+          Declaro conocer que esta información será utilizada únicamente para los fines de este proceso, y será tratada según lo indicado en la <strong>Política de Privacidad</strong>.
+        </p>
+      </div>
+      <!-- FILA 5 - DERECHA: imagen escudo + tarjeta (si tu archivo es .jpg o .webp, cambia la extensión) -->
+      <img class="preapproved-img" src="imagen/TARJETA.png" alt="Escudo y tarjeta BCP">
+    </div>
+
+  </div>
+</section>
+<!-- ================= FIN FILA 5 ================= -->
+
+
+<!-- =====================================================
+     FILA 6: BOTONES FLOTANTES
+     (engranaje = Política de Cookies / icono naranja = chat)
+     ===================================================== -->
+
+<!-- FILA 6 - botón engranaje (abajo izquierda) -->
+<button class="fab fab-gear" id="btnCookies" type="button" aria-label="Configuración de cookies">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+</button>
+
+<!-- FILA 6 - botón mensaje naranja (abajo derecha) -->
+<button class="fab fab-chat" id="btnChat" type="button" aria-label="Abrir chat">
+  <svg class="icon-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M9 6h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-1"/>
+    <rect x="4" y="8" width="12" height="9" rx="2" fill="currentColor"/>
+    <path d="M7 11.5h6M7 14h4" stroke="#ff7a00" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+  <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+</button>
+
+<!-- FILA 6 - ventana "Comunícate con nosotros" -->
+<div class="chat-popup" id="chatPopup" aria-hidden="true">
+  <h3 class="chat-title">Comunícate con nosotros:</h3>
+  <a href="#" class="chat-whatsapp">Chatea por WhatsApp</a>
+
+  <p class="chat-subtitle">Otras opciones:</p>
+
+  <a href="prestamo.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">¿Califico para un Préstamo?</span>
+      <span class="chat-option-sub">Descúbrelo en simples pasos</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+
+  <a href="abrir-cuenta.html" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">Quiero abrir una cuenta</span>
+      <span class="chat-option-sub">Al instante 100% online</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+
+  <a href="#" class="chat-option">
+    <span class="chat-option-text">
+      <span class="chat-option-title">Centro de Ayuda</span>
+      <span class="chat-option-sub">Preguntas frecuentes y dudas</span>
+    </span>
+    <svg class="chat-option-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg>
+  </a>
+</div>
+
+<!-- FILA 6 - página auxiliar "Política de Cookies" (baja desde arriba) -->
+<div class="cookies-page" id="cookiesPage" aria-hidden="true">
+  <button class="cookies-close" id="cookiesClose" type="button">
+    Cerrar
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+
+  <div class="cookies-inner">
+    <h1 class="cookies-title">Política de Cookies</h1>
+
+    <p class="cookies-text">
+      Esta web usa cookies necesarias para su funcionamiento. Consulta nuestra <a href="#">Política de Privacidad de Cookies</a> para más información. También puedes aceptar opcionalmente cookies de personalización, marketing y analítica; su gestión se realiza en “Configuración”. Si las aceptas, tu información se tratará según la cláusula de <a href="#">Consentimiento para Cookies No Necesarias</a>.
+    </p>
+    <p class="cookies-text">
+      Si autorizas, cuando visites este sitio web almacenaremos o recuperaremos información en el navegador a través de cookies no necesarias. La información que captemos permitirá que el sitio funcione como esperas que lo haga y se adecue de mejor manera a tus preferencias. No autorizar algunos tipos de cookies puede afectar tu experiencia en el sitio, así como los servicios que te podemos ofrecer. Debajo encontrarás el detalle:
+    </p>
+
+    <div class="cookies-section first">
+      <div class="cookies-row">
+        <h2>Cookies de Personalización</h2>
+        <label class="switch">
+          <input type="checkbox" aria-label="Cookies de Personalización">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+      <a href="#" class="cookies-more">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="cookies-section">
+      <div class="cookies-row">
+        <h2>Cookies de Marketing y Analítica</h2>
+        <label class="switch">
+          <input type="checkbox" aria-label="Cookies de Marketing y Analítica">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Al hacer clic en "Ver detalle", accederás a la cláusula de Consentimiento para Cookies No Necesarias, donde encontrarás el nombre de cada cookie, qué hace y cuánto tiempo se mantiene.</p>
+      <a href="#" class="cookies-more">Ver detalle <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="cookies-section">
+      <div class="cookies-row">
+        <h2>Cookies Necesarias</h2>
+        <label class="switch">
+          <input type="checkbox" checked disabled aria-label="Cookies Necesarias">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <p class="cookies-text">Necesitamos de ellas para que el sitio se ejecute con normalidad. No las podrás deshabilitar. Si no estas de acuerdo con ellas, deberás dejar de navegar en nuestro sitio.</p>
+
+      <div class="cookies-table">
+        <div class="th">Nombre</div>
+        <div class="th">¿Qué hace?</div>
+        <div class="th">¿Para qué las necesitamos?</div>
+
+        <div class="td">Cookies Propias</div>
+        <div class="td">Garantizan un correcto despliegue de todos los componentes del sitio</div>
+        <div class="td">Para que todo funcione como tu lo esperas.</div>
+      </div>
+    </div>
+
+    <div class="cookies-save-wrap">
+      <button class="cookies-save" id="cookiesSave" type="button">Guardar preferencias</button>
+    </div>
+  </div>
+</div>
+<!-- ================= FIN FILA 6 ================= -->
+
+<script>
+  document.getElementById('promoClose').addEventListener('click', function () {
+    document.getElementById('promoBar').style.display = 'none';
+  });
+
+  // Desplegables fila 3
+  var dropdowns = document.querySelectorAll('.dropdown');
+  var backdrop = document.getElementById('navBackdrop');
+
+  function closeAll() {
+    dropdowns.forEach(function (d) { d.classList.remove('open'); });
+    backdrop.classList.remove('show');
+  }
+
+  dropdowns.forEach(function (dropdown) {
+    var toggle = dropdown.querySelector('.dropdown-toggle');
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var isOpen = dropdown.classList.contains('open');
+      closeAll();
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        backdrop.classList.add('show');
+      }
+    });
+  });
+
+  document.addEventListener('click', closeAll);
+  backdrop.addEventListener('click', closeAll);
+
+  // Vitrina / carrusel fila 4
+  (function () {
+    var slides = document.querySelectorAll('.slide');
+    var dots = document.querySelectorAll('.dot');
+    var playPauseBtn = document.getElementById('showcasePlayPause');
+    var iconPause = playPauseBtn.querySelector('.icon-pause');
+    var iconPlay = playPauseBtn.querySelector('.icon-play');
+    var current = 0;
+    var playing = true;
+    var timer = null;
+    var AUTOPLAY_MS = 5000;
+
+    var showcase = document.querySelector('.showcase');
+    function showSlide(index) {
+      current = index;
+      showcase.style.background = slides[index].dataset.bg || '';
+      slides.forEach(function (s, i) {
+        s.classList.toggle('active', i === index);
+      });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === index);
+      });
+    }
+
+    function nextSlide() {
+      showSlide((current + 1) % slides.length);
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      timer = setInterval(nextSlide, AUTOPLAY_MS);
+    }
+
+    function stopAutoplay() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        showSlide(i);
+        if (playing) startAutoplay();
+      });
+    });
+
+    playPauseBtn.addEventListener('click', function () {
+      playing = !playing;
+      if (playing) {
+        startAutoplay();
+        iconPause.style.display = '';
+        iconPlay.style.display = 'none';
+        playPauseBtn.setAttribute('aria-label', 'Pausar');
+      } else {
+        stopAutoplay();
+        iconPause.style.display = 'none';
+        iconPlay.style.display = '';
+        playPauseBtn.setAttribute('aria-label', 'Reproducir');
+      }
+    });
+
+    startAutoplay();
+  })();
+
+  // FILA 5 - desplegable DNI / RUC + validación (DNI = 8 dígitos, RUC = 11 dígitos)
+  (function () {
+    var select = document.getElementById('docSelect');
+    var btn = document.getElementById('docSelectBtn');
+    var valueEl = document.getElementById('docSelectValue');
+    var input = document.getElementById('docNumber');
+    var form = document.getElementById('docForm');
+    var errorEl = document.getElementById('docError');
+    var options = select.querySelectorAll('.doc-option');
+
+    function requiredLength() {
+      return valueEl.textContent === 'RUC' ? 11 : 8;
+    }
+
+    function clearError() {
+      input.classList.remove('error');
+      errorEl.style.display = 'none';
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = select.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    options.forEach(function (opt) {
+      opt.addEventListener('click', function (e) {
+        e.stopPropagation();
+        options.forEach(function (o) { o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        valueEl.textContent = opt.dataset.value;
+        input.maxLength = requiredLength();
+        input.value = '';
+        clearError();
+        select.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.addEventListener('click', function () {
+      select.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+
+    // Solo números y máximo 8 (DNI) u 11 (RUC)
+    input.addEventListener('input', function () {
+      input.value = input.value.replace(/\D/g, '').slice(0, requiredLength());
+      clearError();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var len = requiredLength();
+      if (input.value.length !== len) {
+        input.classList.add('error');
+        errorEl.textContent = valueEl.textContent === 'RUC'
+          ? 'Ingresa un RUC de 11 dígitos.'
+          : 'Ingresa un DNI de 8 dígitos.';
+        errorEl.style.display = 'block';
+      } else {
+        clearError();
+      }
+    });
+  })();
+
+  // FILA 6 - engranaje (Política de Cookies) y chat
+  (function () {
+    var gearBtn = document.getElementById('btnCookies');
+    var cookiesPage = document.getElementById('cookiesPage');
+    var cookiesClose = document.getElementById('cookiesClose');
+    var cookiesSave = document.getElementById('cookiesSave');
+
+    var chatBtn = document.getElementById('btnChat');
+    var chatPopup = document.getElementById('chatPopup');
+
+    function openCookies() {
+      cookiesPage.classList.add('open');
+      cookiesPage.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCookies() {
+      cookiesPage.classList.remove('open');
+      cookiesPage.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function openChat() {
+      chatPopup.classList.add('open');
+      chatPopup.setAttribute('aria-hidden', 'false');
+      chatBtn.classList.add('open');
+      chatBtn.setAttribute('aria-label', 'Cerrar chat');
+    }
+
+    function closeChat() {
+      chatPopup.classList.remove('open');
+      chatPopup.setAttribute('aria-hidden', 'true');
+      chatBtn.classList.remove('open');
+      chatBtn.setAttribute('aria-label', 'Abrir chat');
+    }
+
+    gearBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeChat();
+      openCookies();
+    });
+
+    cookiesClose.addEventListener('click', closeCookies);
+    cookiesSave.addEventListener('click', closeCookies);
+
+    chatBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (chatPopup.classList.contains('open')) {
+        closeChat();
+      } else {
+        openChat();
+      }
+    });
+
+    chatPopup.addEventListener('click', function (e) {
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', closeChat);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeCookies();
+        closeChat();
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>

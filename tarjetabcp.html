@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="imagen/BCP.ico">
+<title>Solicita tu Tarjeta de Crédito BCP</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: "Nunito Sans", "Segoe UI", Arial, Helvetica, sans-serif;
+    color: #fff;
+    background: #00113a;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ===== PÁGINA COMPLETA CON FONDO AZUL OSCURO ===== */
+  .page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 90% at 8% 20%, #0a3cc0 0%, rgba(10, 60, 192, 0) 60%),
+      linear-gradient(115deg, #0033a0 0%, #001a66 38%, #000d33 68%, #00071f 100%);
+  }
+
+  /* ===== CABECERA ===== */
+  .top {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    font-size: 30px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: -1px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .logo .arrow { color: #ff7a00; font-weight: 900; }
+
+  .brand-sep {
+    width: 1px;
+    height: 26px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .brand-name { font-size: 15px; font-weight: 400; }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .top-links a { transition: opacity 0.2s; }
+  .top-links a:hover { opacity: 0.75; }
+
+  /* ===== Apple Pay | Google Pay ===== */
+  .pay-wrap {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .pay-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 84px;
+    margin-top: 28px;
+    padding: 7px 8px;
+    background: #000;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  .pay-badge svg { width: 14px; height: 14px; }
+  .pay-badge .bar { width: 1px; height: 14px; background: #888; }
+  .pay-badge .g { font-weight: 700; }
+
+  /* ===== CONTENIDO PRINCIPAL ===== */
+  .hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 24px 80px;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: clamp(40px, 8vw, 150px);
+  }
+
+  .hero-text h1 {
+    font-size: clamp(34px, 3.3vw, 58px);
+    line-height: 1.15;
+    font-weight: 700;
+    margin-bottom: 36px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-text p {
+    font-size: clamp(18px, 1.5vw, 25px);
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+
+  .btn-pide {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    height: 40px;
+    background: #ff7a00;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 24px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-pide:hover,
+  .btn-pide:focus-visible {
+    background: #ff8a1f;
+    outline: none;
+    box-shadow: 0 0 0 5px rgba(215, 190, 160, 0.8);
+  }
+
+  /* ===== ILUSTRACIÓN: FORMA + 3 TARJETAS ===== */
+  .art {
+    position: relative;
+    width: 300px;
+    height: 330px;
+    flex-shrink: 0;
+  }
+
+  .art svg.blobs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .card {
+    position: absolute;
+    width: 130px;
+    height: 82px;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .card .bcp { font-style: italic; font-size: 10px; letter-spacing: -0.3px; }
+  .card .visa { position: absolute; right: 8px; bottom: 6px; font-size: 13px; font-style: italic; font-weight: 900; }
+  .card .num { position: absolute; left: 10px; bottom: 22px; font-size: 7px; letter-spacing: 1px; font-weight: 600; opacity: 0.85; }
+  .card .chip { position: absolute; left: 10px; top: 28px; width: 16px; height: 12px; border-radius: 3px; background: rgba(255, 255, 255, 0.55); }
+
+  .card.gold {
+    left: -2px;
+    top: 44px;
+    width: 120px;
+    height: 80px;
+    transform: rotate(-62deg) skewX(-6deg);
+    background: linear-gradient(135deg, #f2cf74 0%, #c9962c 55%, #a97716 100%);
+    color: #fff7da;
+  }
+
+  .card.gray {
+    left: 112px;
+    top: 98px;
+    transform: rotate(9deg) skewY(-5deg);
+    background: linear-gradient(135deg, #9aa0a6 0%, #6f757c 60%, #5b6168 100%);
+    color: #fff;
+  }
+
+  .card.blue {
+    left: 72px;
+    top: 196px;
+    transform: rotate(-20deg) skewY(4deg);
+    background: linear-gradient(135deg, #3f72d6 0%, #1f4fb5 55%, #163e96 100%);
+    color: #fff;
+  }
+
+  /* ===== BOTONES FIJOS ===== */
+  .scroll-down {
+    position: absolute;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 26px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    animation: bounce 1.8s ease-in-out infinite;
+  }
+
+  .scroll-down svg { width: 100%; height: 100%; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translate(-50%, 0); }
+    50%      { transform: translate(-50%, 6px); }
+  }
+
+  .fab-gear {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: #9aa0ad;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s, background 0.2s;
+    z-index: 50;
+  }
+
+  .fab-gear:hover { transform: scale(1.06); background: #868d9b; }
+  .fab-gear svg { width: 28px; height: 28px; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .top-links { display: none; }
+    .pay-badge { margin-right: 0; }
+    .hero-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 40px; }
+    .art { transform: scale(0.85); }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="top">
+    <a href="index.html" class="brand">
+      <span class="logo"><span class="arrow">&gt;</span>BCP<span class="arrow">&gt;</span></span>
+      <span class="brand-sep"></span>
+      <span class="brand-name">Tarjeta de Crédito</span>
+    </a>
+    <nav class="top-links">
+      <a href="#">¿Cómo sacar una tarjeta?</a>
+      <a href="#">Beneficios</a>
+      <a href="#">Preguntas frecuentes</a>
+    </nav>
+  </header>
+
+  <div class="pay-wrap">
+    <div class="pay-badge" aria-label="Apple Pay y Google Pay">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.1-.8-1.6 0-3.1.9-3.9 2.4-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-3.9ZM14 5.5c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.2-.5 2.8-1.3Z"/></svg>
+      <span>Pay</span><span class="bar"></span><span class="g">G</span><span>Pay</span>
+    </div>
+  </div>
+
+  <main class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-text">
+        <h1>Solicita tu Tarjeta<br>de Crédito BCP</h1>
+        <p>Hazlo en segundos desde la web</p>
+        <a href="#" class="btn-pide">Pídela aquí</a>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <svg class="blobs" viewBox="0 0 300 330">
+          <defs>
+            <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff5a00"/>
+              <stop offset="1" stop-color="#ff6a10"/>
+            </linearGradient>
+            <linearGradient id="gBlue" x1="0" y1="0.2" x2="1" y2="0.9">
+              <stop offset="0" stop-color="#0a3bb5"/>
+              <stop offset="0.55" stop-color="#2a3a9a"/>
+              <stop offset="1" stop-color="#d9501f"/>
+            </linearGradient>
+          </defs>
+          <!-- forma naranja -->
+          <path d="M150 4 C232 -6 296 56 296 140 C296 215 244 262 176 292 C118 316 84 282 92 226 C100 170 70 120 92 70 C106 36 124 8 150 4 Z" fill="url(#gOrange)"/>
+          <!-- forma azul -->
+          <path d="M6 232 C-4 192 36 158 96 168 C160 178 238 186 256 224 C270 264 206 306 138 322 C70 338 14 290 6 232 Z" fill="url(#gBlue)"/>
+        </svg>
+
+        <div class="card gold">
+          <span class="bcp">&gt;BCP&gt;</span>
+          <span class="chip"></span>
+          <span class="visa">VISA</span>
+        </div>
+
+        <div class="card gray">
+          <span class="bcp">&gt;BCP&gt;</span>
+          <span class="chip"></span>
+          <span class="num">1234 4567 7890 1234</span>
+        </div>
+
+        <div class="card blue">
+          <span class="bcp">&gt;BCP&gt;</span>
+          <span class="chip"></span>
+          <span class="num">1234 4567 7890 1234</span>
+          <span class="visa">VISA</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <button class="scroll-down" type="button" aria-label="Bajar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 5 12 11 18 5"/><polyline points="6 13 12 19 18 13"/></svg>
+  </button>
+
+</div>
+
+<button class="fab-gear" type="button" aria-label="Configuración de cookies">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+</button>
+
+</body>
+</html>
